@@ -1,0 +1,52 @@
+<div class="max-w-xl mx-auto mt-10 flex justify-center">
+  <div class="w-full p-6 rounded-2xl shadow-lg backdrop-blur-md bg-white/70">
+    
+    <h4 class="text-center text-xl font-semibold mb-6">
+      🔍 Search City Weather
+    </h4>
+
+    <div class="flex items-center gap-2">
+      
+      <input
+        type="text"
+        placeholder="Enter City"
+        [(ngModel)]="cityModel.name"
+        (keyup.enter)="searchCity()"
+        class="flex-1 px-4 py-3 text-lg border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+
+      <button
+        (click)="searchCity()"
+        class="px-5 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
+      >
+        <span *ngIf="!loading">Search</span>
+
+        <span *ngIf="loading" class="flex items-center gap-2">
+          <svg
+            class="animate-spin h-4 w-4"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+            ></circle>
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8v8H4z"
+            ></path>
+          </svg>
+          Loading
+        </span>
+      </button>
+
+    </div>
+
+  </div>
+</div>

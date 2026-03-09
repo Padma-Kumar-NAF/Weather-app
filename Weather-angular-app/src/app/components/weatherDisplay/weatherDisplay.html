@@ -1,0 +1,27 @@
+<div class="max-w-3xl mx-auto mt-10 flex justify-center">
+  <div class="w-full p-6 rounded-2xl shadow-lg backdrop-blur-md bg-white/70 text-center">
+    <h3 class="text-2xl font-semibold mb-4">🌤 Current Weather</h3>
+
+    <div *ngIf="weatherData.name == ''" class="text-gray-500">Search a city to view weather</div>
+
+    <div *ngIf="weatherData.name != ''">
+      <div class="text-5xl mb-4">☀</div>
+
+      <h2 class="text-3xl font-bold">{{ weatherData.name }}</h2>
+
+      <hr class="my-4" />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <div class="bg-white rounded-xl shadow p-4">
+          <h6 class="text-gray-600">🌡 Temperature</h6>
+          <h4 class="text-blue-600 text-xl font-semibold">{{ weatherData.temperature }} °C</h4>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-4">
+          <h6 class="text-gray-600">💨 Wind Speed</h6>
+          <h4 class="text-green-600 text-xl font-semibold">{{ weatherData.windspeed }} km/h</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
